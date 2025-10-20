@@ -1,0 +1,308 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,800;1,14..32,800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,373;1,373&display=swap');
+
+
+body {
+    font-family: "Inter";
+    background-color: #161616;
+    color: whitesmoke;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    overflow: hidden ;
+}
+
+h1 {
+    color: greenyellow;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 25px;
+}
+
+.T1 {
+    border: 1px solid green;
+    width: 23cm;
+}
+
+
+.T2 {
+    border: 1px solid green;
+    width: 23cm;
+    margin: auto;
+}
+
+.T3 {
+    border: 1px solid green;
+    width: 23cm;
+}
+
+
+header {
+    background-color: #000000;
+    color: #fff;
+    padding: 10px 0;
+}
+
+#logo {
+    float: left;
+    font-size: 13px;
+    margin-top: 8px;
+    color: rgb(121, 189, 20);
+}
+
+nav {
+    float: right;
+
+}
+
+.nav-links {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links li {
+    display: inline-block;
+    margin-left: 20px;
+}
+
+.nav-links li a {
+    color: white;
+    text-decoration: none;
+    padding: 10px 15px;
+    display: inline-block;
+    transition: background-color 0.3s;
+}
+
+.nav-links li a:hover {
+    background-color: #457c4e;
+}
+
+.burger {
+    display: none;
+    cursor: pointer;
+}
+
+.burger div {
+    width: 25px;
+    height: 3px;
+    background-color: #fff;
+    margin: 5px;
+    transition: transform 0.3s, background-color 0.3s;
+}
+
+.content {
+    padding: 50px 0;
+    text-align: center;
+}
+
+
+#skills {
+    text-align: center;
+    padding: 60px 0;
+}
+
+#skills a {
+    color:transparent;
+    background-image: linear-gradient(to right,greenyellow,blue);
+    background-clip: text;
+    font-family:"JetBrains Mono", monospace;
+    font-size: 17px;
+
+}
+
+
+#skills h2 {
+    color: greenyellow;
+    font-size: 28px;
+    margin-bottom: 40px;
+    font-family: "JetBrains Mono", monospace;
+}
+
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;  
+}
+
+.skill-box {
+    border: 2px solid limegreen;
+    background-color: #0b0b0b;
+    color: white;
+    padding: 15px;
+    border-radius: 15px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.skill-box:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px 3px limegreen;
+}
+
+.skill-box h3 {
+    color: lime;
+    margin-bottom: 10px;
+    font-family: "JetBrains Mono", monospace;
+}
+
+.skill-box p {
+    color: #dcdcdc;
+    font-size: 14px;
+}
+
+#Hobbies {
+    text-align: center;
+    padding: 60px 0;
+}
+
+#Hobbies h2 {
+    color: greenyellow;
+    font-size: 28px;
+    margin-bottom: 40px;
+    font-family: "JetBrains Mono", monospace;
+}
+
+.hobbies-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;  
+}
+
+.hobbies-box {
+    border: 2px solid limegreen;
+    background-color: #0b0b0b;
+    color: white;
+    padding: 15px;
+    border-radius: 15px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hobbies-box:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px 3px limegreen;
+}
+
+.hobbies-box h3 {
+    color: lime;
+    margin-bottom: 10px;
+    font-family: "JetBrains Mono", monospace;
+}
+.hobbies-box a {
+    color: #dcdcdc;
+    font-size: 14px;
+    text-decoration-color:transparent;
+}
+
+.hobbies-box p {
+    color: #dcdcdc;
+    font-size: 14px;
+}
+
+form {
+    border: 2px solid limegreen;
+    background-color: #0b0b0b;
+    color: white;
+    padding: 30px;
+    border-radius: 15px;
+    width: 300px;
+    margin: 0 auto;
+    text-align: left;
+    font-family: "JetBrains Mono", monospace;
+}
+
+label {
+    color: lime;
+    display: block;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"] {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 15px;
+    border: 1px solid green;
+    border-radius: 8px;
+    background-color: #161616;
+    color: white;
+}
+
+input[type="submit"] {
+    background-color: limegreen;
+    color: black;
+    font-weight: bold;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    width: 100%;
+}
+
+input[type="submit"]:hover {
+    background-color: #a8ff60;
+}
+
+@media screen and (max-width: 768px) {
+    .nav-links {
+        display: none;
+        text-align: center;
+        width: 100%;
+        position: absolute;
+        background-color: #000000;
+        top: 60px;
+        left: 0;
+        z-index: 1;
+    }
+
+    .nav-links.active {
+        display: block;
+    }
+
+    .nav-links li {
+        display: block;
+        margin: 10px 0;
+    }
+
+    .burger {
+        display: block;
+        float: right;
+        margin-top: 15px;
+    }
+
+    .burger.active .line1 {
+        transform: rotate(-45deg) translate(-5px, 6px);
+    }
+
+    .burger.active .line2 {
+        opacity: 0;
+    }
+
+    .burger.active .line3 {
+        transform: rotate(45deg) translate(-5px, -6px);
+    }
+}
+
+.T1 {
+    border: 1px solid green;
+    width: 11cm;
+}
+
+
+.T2 {
+    border: 1px solid green;
+    width: 11cm;
+}
+
+.T3 {
+    border: 1px solid green;
+    width: 11cm;
+}

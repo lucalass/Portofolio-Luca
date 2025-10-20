@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Luca</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="cv-style.css">
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <div id="logo">&lt;/&gt; LUCA LASSERE</div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                </ul>
+                <div class="burger">
+                    <div class="line1"></div>
+                    <div class="line2"></div>
+                    <div class="line3"></div>
+                </div>
+            </nav>
+        </div>
+    </header>
+    <div class="cv">
+        <h1>{ Voici mon CV ! }</h1>
+        <br>
+        <hr>
+        <br>
+    <img src="images/CV_2025-01-31_Luca_Lassere.jpg" alt="CV Luca Lassere" width="50%" />
+    </div>
+    <script>
+        const burger = document.querySelector('.burger');
+        const nav = document.querySelector('.nav-links');
+
+        burger.addEventListener('click', () => {
+            nav.classList.toggle('active');
+            burger.classList.toggle('active');
+        });
+    </script>

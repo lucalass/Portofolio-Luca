@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Luca</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <div id="logo">&lt;/&gt; LUCA LASSERE</div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#about">Home</a></li>
+                    <li><a href="#skills">Compétences</a></li>
+                    <li><a href="#Hobbies">Hobbies</a></li>
+                    <li><a href="#box">Contact</a></li>
+                </ul>
+                <div class="burger">
+                    <div class="line1"></div>
+                    <div class="line2"></div>
+                    <div class="line3"></div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="content" id="about">
+        <div class="container">
+            <h1>{ Welcome on my Portfolio! }</h1>    
+            <p>&lt;/&gt; Discover my World!</p>
+        </div>
+    </section>
+
+    <hr class="T1">
+
+    <section id="skills">
+        <div class="container">
+            <h2>💻 Mes Compétences</h2>
+            <div class="skills-grid">
+                <div class="skill-box">
+                    <h3>Développement Web</h3>
+                    <p>HTML, CSS</p>
+                </div>
+                <div class="skill-box">
+                    <h3>Programmation</h3>
+                    <p>Python 🐍</p>
+                </div>
+                <div class="skill-box">
+                    <h3>Bases de données</h3>
+                    <p>MySQL</p>
+                </div>
+                <div class="skill-box">
+                    <h3>Outils</h3>
+                    <p>VSCode, Linux</p>
+                </div>
+            </div>
+            <br>
+            <br>
+            <a href="cv.html">En savoir plus !</a>
+        </div>
+        <br>
+        <br>
+    <hr class="T2">
+    </section>
+
+    <section id="Hobbies">
+        <div class="container">
+            <h2>🎮 Mes Hobbies</h2>
+            <div class="skills-grid">
+                <div class="hobbies-box">
+                    <h3>Sport</h3>
+                    <p>Handball, Salle de sport </p>
+                </div>
+                <div class="hobbies-box">
+                    <h3>Jeux vidéos </h3>
+                    <a href="https://www.youtube.com/watch?v=UjVyF3msh0A"><p>Valorant , LOL ...</p></a>
+                </div>
+                <div class="hobbies-box">
+                    <h3>Sortis</h3>
+                    <p>Monde de la Nuit</p>
+                </div>
+            </div>
+             <br>
+    <br>
+    <br>
+    <hr class="T3"> 
+        </div>
+        <br>
+        <br>
+        <main id="box" class="box">
+        <form action="" method="post">
+            <label for="fname">First name:</label>
+            <input type="text" id="fname" name="fname" required><br><br>
+            <label for="lname">Last name:</label>
+            <input type="text" id="lname" name="lname" required><br><br>
+            <label for="email">Email:</label>
+            <input type="email" id="email" pattern=".+@example\.com" required><br><br>
+            <label for="phone">Phone:</label>
+            <input type="tel" id="phone" name="phone" pattern="^\d{10}$" minlength="10" maxlength="10" required><br><br>
+            <input type="submit" value="Submit">
+            </form> 
+    
+    <script>
+        const burger = document.querySelector('.burger');
+        const nav = document.querySelector('.nav-links');
+
+        burger.addEventListener('click', () => {
+            nav.classList.toggle('active');
+            burger.classList.toggle('active');
+        });
+    </script>
+</body>
+
+</html>
