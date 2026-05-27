@@ -1,118 +1,237 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio Luca</title>
+    <title>Luca Lassere — Portfolio</title>
+    <meta name="description"
+        content="Portfolio de Luca Lassere — Développeur passionné par le code, les données et la technologie.">
     <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+        rel="stylesheet">
 </head>
 
 <body>
-    <header>
-        <div class="container">
-            <div id="logo">&lt;/&gt; LUCA LASSERE</div>
+
+    <header id="header">
+        <div class="container header-inner">
+            <div id="logo">&lt;/&gt; Luca Lassere</div>
             <nav>
                 <ul class="nav-links">
-                    <li><a href="#about">Home</a></li>
+                    <li><a href="#hero">Accueil</a></li>
                     <li><a href="#skills">Compétences</a></li>
-                    <li><a href="#Hobbies">Hobbies</a></li>
-                    <li><a href="#box">Contact</a></li>
+                    <li><a href="#projects">Projets</a></li>
+                    <li><a href="#hobbies">Hobbies</a></li>
+                    <li><a href="#contact" class="nav-cta">Contact</a></li>
                 </ul>
-                <div class="burger">
-                    <div class="line1"></div>
-                    <div class="line2"></div>
-                    <div class="line3"></div>
+                <div class="burger" id="burger" aria-label="Menu">
+                    <span></span><span></span><span></span>
                 </div>
             </nav>
         </div>
     </header>
 
-    <section class="content" id="about">
-        <div class="container">
-            <h1>{ Welcome on my Portfolio! }</h1>    
-            <p>&lt;/&gt; Discover my World!</p>
+    <section id="hero">
+        <div class="hero-bg-grid"></div>
+        <div class="container hero-content">
+            <span class="hero-badge animate-fade-up">Disponible · NANCY, France</span>
+            <h1 class="animate-fade-up delay-1">Bonjour, je suis <br><span class="gradient-text">Luca Lassere</span>
+            </h1>
+            <p class="hero-sub animate-fade-up delay-2">Étudiant en informatique passionné par le développement
+                ,<br>la data science et la résolution de problèmes complexes.</p>
+            <div class="hero-actions animate-fade-up delay-3">
+                <a href="#projects" class="btn btn-primary">Voir mes projets</a>
+                <a href="cv.html" class="btn btn-outline">Mon CV</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="scroll-dot"></div>
         </div>
     </section>
-
-    <hr class="T1">
 
     <section id="skills">
         <div class="container">
-            <h2>💻 Mes Compétences</h2>
+            <div class="section-header">
+                <span class="section-tag">Stack</span>
+                <h2>Mes Compétences</h2>
+                <p class="section-sub">Technologies et outils que j'utilise .</p>
+            </div>
             <div class="skills-grid">
-                <div class="skill-box">
+                <div class="skill-card">
+                    <div class="skill-icon">🌐</div>
                     <h3>Développement Web</h3>
-                    <p>HTML, CSS</p>
+                    <p>HTML &amp; CSS — création d'interfaces modernes et responsives.</p>
                 </div>
-                <div class="skill-box">
+                <div class="skill-card">
+                    <div class="skill-icon">🐍</div>
                     <h3>Programmation</h3>
-                    <p>Python 🐍</p>
+                    <p>Python — scripts, data science, automatisation et plus.</p>
                 </div>
-                <div class="skill-box">
+                <div class="skill-card">
+                    <div class="skill-icon">🗄️</div>
                     <h3>Bases de données</h3>
-                    <p>MySQL</p>
+                    <p>MySQL — conception de schémas et requêtes avancées.</p>
                 </div>
-                <div class="skill-box">
+                <div class="skill-card">
+                    <div class="skill-icon">🛠️</div>
                     <h3>Outils</h3>
-                    <p>VSCode, Linux</p>
+                    <p>VSCode, Linux, Git — environnement de travail optimisé.</p>
                 </div>
             </div>
-            <br>
-            <br>
-            <a href="cv.html">En savoir plus !</a>
+            <div class="center-action">
+                <a href="cv.html" class="btn btn-outline" target="_blank">Voir mon CV complet →</a>
+            </div>
         </div>
-        <br>
-        <br>
-    <hr class="T2">
     </section>
 
-    <section id="Hobbies">
+    <section id="projects">
         <div class="container">
-            <h2>🎮 Mes Hobbies</h2>
-            <div class="skills-grid">
-                <div class="hobbies-box">
+            <div class="section-header">
+                <span class="section-tag">Work</span>
+                <h2>Mes Projets</h2>
+                <p class="section-sub">Quelques réalisations que j'ai développées !</p>
+            </div>
+            <div class="projects-grid">
+
+                <article class="project-card">
+
+                    <div class="project-thumb">
+                    </div>
+                    <div class="project-body">
+                        <h3>Projet à venir</h3>
+                        <p>Restez à l'affût !</p>
+                        <div class="project-tags">
+                            <span class="tag">Python</span>
+                            <span class="tag">Web</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    
+                    <div class="project-thumb">
+                    </div>
+                    <div class="project-body">
+                        <h3>Projet à venir</h3>
+                        <p>Un projet data science ou machine learning sera présenté ici très prochainement.</p>
+                        <div class="project-tags">
+                            <span class="tag">Data</span>
+                            <span class="tag">ML</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-thumb">
+                    </div>
+                    <div class="project-body">
+                        <h3>Projet à venir</h3>
+                        <p>Restez à l'affût !</p>
+                        <div class="project-tags">
+                            <span class="tag">MySQL</span>
+                            <span class="tag">Linux</span>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+            <div class="center-action">
+                <a href="https://github.com/lucalass" target="_blank" class="btnn btn-outline"> GitHub →</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="hobbies">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Life</span>
+                <h2>Mes Hobbies</h2></div>
+            </div>
+            <div class="hobbies-grid">
+                <div class="hobby-card">
+                    <div class="hobby-icon">🤾</div>
                     <h3>Sport</h3>
-                    <p>Handball, Salle de sport </p>
+                    <p>Handball &amp; salle de sport — l'effort quotidien.</p>
                 </div>
-                <div class="hobbies-box">
-                    <h3>Jeux vidéos </h3>
-                    <a href="https://www.youtube.com/watch?v=UjVyF3msh0A"><p>Valorant , LOL ...</p></a>
+                <div class="hobby-card">
+                    <div class="hobby-icon">🎮</div>
+                    <h3><a href="https://www.youtube.com/@syfer8949" target="_blank" class="btn btn-outline">Jeux vidéo</a></h3>
+                    <p>Valorant, LOL et bien d'autres univers compétitifs.</p>
                 </div>
-                <div class="hobbies-box">
-                    <h3>Sortis</h3>
-                    <p>Monde de la Nuit</p>
+                <div class="hobby-card">
+                    <div class="hobby-icon">🌙</div>
+                    <h3>Sorties</h3>
+                    <p>Le monde de la nuit — rencontres et bonne humeur.</p>
                 </div>
             </div>
-             <br>
-    <br>
-    <br>
-    <hr class="T3"> 
         </div>
-        <br>
-        <br>
-        <main id="box" class="box">
-        <form action="" method="post">
-            <label for="fname">First name:</label>
-            <input type="text" id="fname" name="fname" required><br><br>
-            <label for="lname">Last name:</label>
-            <input type="text" id="lname" name="lname" required><br><br>
-            <label for="email">Email:</label>
-            <input type="email" id="email" pattern=".+@example\.com" required><br><br>
-            <label for="phone">Phone:</label>
-            <input type="tel" id="phone" name="phone" pattern="^\d{10}$" minlength="10" maxlength="10" required><br><br>
-            <input type="submit" value="Submit">
-            </form> 
-    
-    <script>
-        const burger = document.querySelector('.burger');
-        const nav = document.querySelector('.nav-links');
+    </section>
 
-        burger.addEventListener('click', () => {
-            nav.classList.toggle('active');
-            burger.classList.toggle('active');
-        });
-    </script>
+    <section id="contact">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Contact</span>
+                <h2>Me Contacter</h2>
+                <p class="section-sub">Un projet, une question ? Écrivez-moi, je réponds rapidement.</p>
+            </div>
+            <div class="contact-wrapper">
+                <form class="contact-form" id="contactForm" novalidate>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fname">Prénom</label>
+                            <input type="text" id="fname" name="fname" placeholder="Jean" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lname">Nom</label>
+                            <input type="text" id="lname" name="lname" placeholder="Dupont" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="jean.dupont@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Sujet</label>
+                        <input type="text" id="subject" name="subject" placeholder="Votre sujet..." required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="5" placeholder="Votre message..."
+                            required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Envoyer le message ✉️</button>
+                </form>
+
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <span class="contact-icon">📍</span>
+                        <div>
+                            <strong>Localisation</strong>
+                            <p>NANCY, France</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">📧</span>
+                        <div>
+                            <strong>Email</strong>
+                            <p>luca.lassere@epitech.com</p>
+                        </div>
+                    </div>
+                    <a class="contact-item contact-link" href="https://www.linkedin.com/in/luca-lassere-86b9313a3/" target="_blank" rel="noopener noreferrer">
+                        <span class="contact-icon">💼</span>
+                        <div>
+                            <strong>LinkedIn</strong>
+                            <p>Luca LASSERE</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
 </body>
 
 </html>
