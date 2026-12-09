@@ -342,26 +342,33 @@
                     <div class="form-row">
                         <div class="form-group">
                             <label for="fname" data-en="First name">Prénom</label>
-                            <input type="text" id="fname" name="fname" placeholder="Jean" required>
+                            <input type="text" id="fname" name="fname" placeholder="Jean" required minlength="2" maxlength="40" autocomplete="given-name" spellcheck="false">
+                            <small class="field-error" data-for="fname" role="alert"></small>
                         </div>
                         <div class="form-group">
                             <label for="lname" data-en="Last name">Nom</label>
-                            <input type="text" id="lname" name="lname" placeholder="Dupont" required>
+                            <input type="text" id="lname" name="lname" placeholder="Dupont" required minlength="2" maxlength="40" autocomplete="family-name" spellcheck="false">
+                            <small class="field-error" data-for="lname" role="alert"></small>
                         </div>
                     </div>
                     <div class="form-group">
                         <label for="email">Email</label>
-                        <input type="email" id="email" name="email" placeholder="jean.dupont@email.com" required>
+                        <input type="email" id="email" name="email" placeholder="jean.dupont@email.com" required maxlength="100" autocomplete="email" inputmode="email" spellcheck="false">
+                            <small class="field-error" data-for="email" role="alert"></small>
                     </div>
                     <div class="form-group">
                         <label for="subject" data-en="Subject">Sujet</label>
-                        <input type="text" id="subject" name="subject" placeholder="Votre sujet..." data-ph-en="Your subject..." required>
+                        <input type="text" id="subject" name="subject" placeholder="Votre sujet..." data-ph-en="Your subject..." required minlength="3" maxlength="100" autocomplete="off">
+                            <small class="field-error" data-for="subject" role="alert"></small>
                     </div>
                     <div class="form-group">
                         <label for="message">Message</label>
-                        <textarea id="message" name="message" rows="5" placeholder="Votre message..." data-ph-en="Your message..." required></textarea>
+                        <textarea id="message" name="message" rows="5" placeholder="Votre message..." data-ph-en="Your message..." required minlength="20" maxlength="1500"></textarea>
+                            <small class="field-error" data-for="message" role="alert"></small>
+                        <small class="field-count" id="msgCount">0 / 1500</small>
                     </div>
                     <button type="submit" class="btn btn-primary btn-block" data-en="Send message">Envoyer le message</button>
+                    <div class="hp" aria-hidden="true"><label>Site web<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
                     <div class="form-status" id="formStatus" role="status" hidden></div>
                 </form>
 
@@ -439,14 +446,91 @@
         // Colle ici l’adresse de ton formulaire Formspree, ex. "https://formspree.io/f/xxxxxxxx".
         const FORMSPREE_URL = "https://formspree.io/f/xqpbeajr";
         const form = document.getElementById("contactForm");
+
+        // Formats attendus pour chaque champ (évite les envois vides ou absurdes).
+        const L = (fr, en) => EN() ? en : fr;
+        const clean = (s, multiline) => {
+            s = String(s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "");
+            s = multiline ? s.replace(/[ \t]+/g, " ").replace(/\n{3,}/g, "\n\n") : s.replace(/\s+/g, " ");
+            return s.trim();
+        };
+        const RULES = {
+            fname: v => !/^\p{L}[\p{L}' \u2019-]{1,39}$/u.test(v) &&
+                L("2 à 40 lettres (espaces, - et ' autorisés), sans chiffres.", "2 to 40 letters (spaces, - and ' allowed), no digits."),
+            lname: v => !/^\p{L}[\p{L}' \u2019-]{1,39}$/u.test(v) &&
+                L("2 à 40 lettres (espaces, - et ' autorisés), sans chiffres.", "2 to 40 letters (spaces, - and ' allowed), no digits."),
+            email: v => (!/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(v) || /\.\./.test(v) || v.length > 100) &&
+                L("Adresse email invalide (ex. nom@domaine.fr).", "Invalid email address (e.g. name@domain.com)."),
+            subject: v => (v.length < 3 || v.length > 100 || (v.match(/\p{L}/gu) || []).length < 2) &&
+                L("Sujet de 3 à 100 caractères, avec des lettres.", "Subject of 3 to 100 characters, with letters."),
+            message: v => {
+                if (v.length < 20 || v.length > 1500) return L("Message de 20 à 1500 caractères.", "Message of 20 to 1500 characters.");
+                if ((v.match(/https?:\/\/|www\./gi) || []).length > 2) return L("2 liens maximum dans le message.", "2 links maximum in the message.");
+                if (/(.)\1{9,}/.test(v)) return L("Merci d’éviter les caractères répétés.", "Please avoid repeated characters.");
+                return false;
+            }
+        };
+        const FIELDS = Object.keys(RULES);
+        const errBox = id => form.querySelector('.field-error[data-for="' + id + '"]');
+        const counter = document.getElementById("msgCount");
+        let lastSent = 0;
+
+        function checkField(id, show) {
+            const el = form.elements[id];
+            const value = clean(el.value, id === "message");
+            const problem = RULES[id](value);
+            if (show) {
+                errBox(id).textContent = problem || "";
+                el.classList.toggle("invalid", !!problem);
+                el.setAttribute("aria-invalid", problem ? "true" : "false");
+            }
+            return { value, problem };
+        }
+        function validateAll() {
+            const data = {};
+            let first = null;
+            FIELDS.forEach(id => {
+                const r = checkField(id, true);
+                data[id] = r.value;
+                if (r.problem && !first) first = form.elements[id];
+            });
+            if (first) { first.focus(); return null; }
+            data.website = form.elements.website.value;
+            return data;
+        }
+        function updateCount() {
+            if (counter) counter.textContent = form.elements.message.value.length + " / 1500";
+        }
+        if (form) {
+            FIELDS.forEach(id => {
+                const el = form.elements[id];
+                el.addEventListener("blur", () => checkField(id, true));
+                el.addEventListener("input", () => { if (el.classList.contains("invalid")) checkField(id, true); });
+            });
+            form.elements.message.addEventListener("input", updateCount);
+        }
         const status = document.getElementById("formStatus");
         if (form) {
             form.addEventListener("submit", e => {
                 e.preventDefault();
-                const v = id => form.elements[id].value.trim();
-                if (!v("fname") || !v("email") || !v("subject") || !v("message")) {
+                const data = validateAll();
+                if (!data) {
                     status.hidden = false;
-                    status.textContent = EN() ? "Please fill in all the fields." : "Merci de remplir tous les champs.";
+                    status.textContent = L("Merci de corriger les champs en rouge.", "Please fix the highlighted fields.");
+                    return;
+                }
+                const v = id => data[id];
+                status.hidden = true;
+                // Champ piège invisible : un robot le remplit, un humain jamais.
+                if (data.website) {
+                    status.hidden = false;
+                    status.textContent = L("Merci ! Votre message a bien été envoyé, je vous réponds rapidement.", "Thank you! Your message has been sent, I will reply quickly.");
+                    form.reset(); updateCount();
+                    return;
+                }
+                if (Date.now() - lastSent < 30000) {
+                    status.hidden = false;
+                    status.textContent = L("Message déjà envoyé : merci de patienter quelques secondes.", "Message already sent: please wait a few seconds.");
                     return;
                 }
                 const subject = encodeURIComponent(v("subject"));
@@ -490,6 +574,8 @@
                     status.hidden = false;
                     status.textContent = EN() ? "Thank you! Your message has been sent, I will reply quickly." : "Merci ! Votre message a bien été envoyé, je vous réponds rapidement.";
                     form.reset();
+                    updateCount();
+                    lastSent = Date.now();
                 }).catch(() => {
                     fallback(EN() ? "Automatic sending failed." : "L’envoi automatique a échoué.");
                 }).finally(() => {

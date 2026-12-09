@@ -1251,3 +1251,38 @@ header.scrolled {
         right: auto;
     }
 }
+
+/* Formulaire : formats et erreurs */
+.field-error {
+    display: block;
+    min-height: 1em;
+    color: #ff7b72;
+    font-size: .76rem;
+    line-height: 1.3;
+}
+
+.field-error:empty {
+    display: none;
+}
+
+.form-group input.invalid,
+.form-group textarea.invalid {
+    border-color: #ff7b72;
+}
+
+.field-count {
+    align-self: flex-end;
+    font-family: var(--mono);
+    font-size: .7rem;
+    color: var(--text-muted);
+    margin-top: -2px;
+}
+
+/* Champ piège anti-robots (invisible) */
+.hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
