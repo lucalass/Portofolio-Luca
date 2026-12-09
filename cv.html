@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-title-en="CV — Luca Lassere">
 
 <head>
     <meta charset="UTF-8">
@@ -21,9 +21,10 @@
             <div id="logo">&lt;/&gt; Luca Lassere</div>
             <nav>
                 <ul class="nav-links">
-                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="index.html" data-en="Home">Accueil</a></li>
                     <li><a href="cv.html" class="nav-cta">CV</a></li>
                 </ul>
+                <button type="button" class="lang-toggle" id="langToggle" aria-label="Changer de langue / Switch language">EN</button>
                 <div class="burger" id="burger" aria-label="Menu">
                     <span></span><span></span><span></span>
                 </div>
@@ -33,23 +34,56 @@
 
     <main class="container cv">
         <section class="cv-content">
-            <h1>Mon CV — Luca Lassere</h1>
+            <h1 data-en="My CV — Luca Lassere">Mon CV — Luca Lassere</h1>
             <hr>
-            <figure>
-                <img src="images/CV_2025-01-31_Luca_Lassere.jpg" alt="Curriculum Vitae de Luca Lassere">
-                <figcaption>Version image du CV — <a href="images/CV_2025-01-31_Luca_Lassere.jpg" download>Télécharger</a></figcaption>
-            </figure>
+            <div class="cv-toolbar">
+                <div class="cv-switch" role="tablist" aria-label="Langue du CV">
+                    <button type="button" class="cv-tab active" data-lang="fr" role="tab" aria-selected="true">Français</button>
+                    <button type="button" class="cv-tab" data-lang="en" role="tab" aria-selected="false">English</button>
+                </div>
+                <a id="cvDownload" href="cv/CV_Luca_Lassere_FR.pdf" class="btn btn-primary" download>Télécharger le CV (PDF)</a>
+            </div>
+            <object id="cvViewer" class="cv-pdf" data="cv/CV_Luca_Lassere_FR.pdf" type="application/pdf">
+                <p><a id="cvFallback" href="cv/CV_Luca_Lassere_FR.pdf">Ouvrir le CV (PDF)</a></p>
+            </object>
         </section>
     </main>
 
+    <script src="i18n.js"></script>
+    <script src="bg.js"></script>
     <script>
-        const burger = document.getElementById('burger');
-        const nav = document.querySelector('.nav-links');
+        const burger = document.getElementById("burger");
+        const nav = document.querySelector(".nav-links");
+
+        const CVS = {
+            fr: { file: "cv/CV_Luca_Lassere_FR.pdf", dl: "Télécharger le CV (PDF)", open: "Ouvrir le CV (PDF)" },
+            en: { file: "cv/CV_Luca_Lassere_EN.pdf", dl: "Download CV (PDF)", open: "Open the CV (PDF)" }
+        };
+        const viewer = document.getElementById("cvViewer");
+        const dlBtn = document.getElementById("cvDownload");
+        const fallback = document.getElementById("cvFallback");
+        function showCv(lang) {
+            const cv = CVS[lang];
+            viewer.setAttribute("data", cv.file);
+            dlBtn.href = cv.file;
+            dlBtn.textContent = cv.dl;
+            fallback.href = cv.file;
+            fallback.textContent = cv.open;
+            document.querySelectorAll(".cv-tab").forEach(t => {
+                const on = t.dataset.lang === lang;
+                t.classList.toggle("active", on);
+                t.setAttribute("aria-selected", on);
+            });
+            try { localStorage.setItem("cvLang", lang); } catch (e) { }
+        }
+        document.querySelectorAll(".cv-tab").forEach(t => t.addEventListener("click", () => showCv(t.dataset.lang)));
+        window.addEventListener("langchange", e => showCv(e.detail === "en" ? "en" : "fr"));
+        showCv(document.documentElement.lang === "en" ? "en" : "fr");
 
         if (burger && nav) {
-            burger.addEventListener('click', () => {
-                nav.classList.toggle('open');
-                burger.classList.toggle('open');
+            burger.addEventListener("click", () => {
+                nav.classList.toggle("open");
+                burger.classList.toggle("open");
             });
         }
     </script>
