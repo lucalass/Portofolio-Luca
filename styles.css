@@ -1286,3 +1286,19 @@ header.scrolled {
     height: 1px;
     overflow: hidden;
 }
+
+/* Liens discrets (Epitech) */
+.tl-place a,
+footer p a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--border);
+    text-underline-offset: 3px;
+    transition: color var(--transition), text-decoration-color var(--transition);
+}
+
+.tl-place a:hover,
+footer p a:hover {
+    color: var(--primary);
+    text-decoration-color: var(--primary);
+}
