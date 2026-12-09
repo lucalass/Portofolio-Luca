@@ -1,12 +1,24 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-title-en="Luca Lassere — Portfolio · Cybersecurity internship 2027">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Luca Lassere — Portfolio</title>
     <meta name="description"
-        content="Portfolio de Luca Lassere — Développeur passionné par le code, les données et la technologie.">
+        content="Portfolio de Luca Lassere — étudiant Epitech spécialisé en cybersécurité (systèmes et réseaux), à la recherche d'un stage d'avril à juillet 2027.">
+    <script>document.documentElement.classList.add('js');</script>
+    <meta name="theme-color" content="#0b0e11">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Luca Lassere — Cybersécurité &amp; développement">
+    <meta property="og:description" content="Étudiant Epitech spécialisé en cybersécurité. Projets, labs de pentest et observabilité. Stage recherché : avril – juillet 2027.">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:image" content="https://lucalass.github.io/Portofolio-Luca/images/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://lucalass.github.io/Portofolio-Luca/images/og.png">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b0e11'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='28' font-weight='700' text-anchor='middle' fill='%234ade80'%3E%26lt;/%26gt;%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link
@@ -21,12 +33,14 @@
             <div id="logo">&lt;/&gt; Luca Lassere</div>
             <nav>
                 <ul class="nav-links">
-                    <li><a href="#hero">Accueil</a></li>
-                    <li><a href="#skills">Compétences</a></li>
-                    <li><a href="#projects">Projets</a></li>
+                    <li><a href="#hero" data-en="Home">Accueil</a></li>
+                    <li><a href="#skills" data-en="Skills">Compétences</a></li>
+                    <li><a href="#projects" data-en="Projects">Projets</a></li>
+                    <li><a href="#parcours" data-en="Background">Parcours</a></li>
                     <li><a href="#hobbies">Hobbies</a></li>
                     <li><a href="#contact" class="nav-cta">Contact</a></li>
                 </ul>
+                <button type="button" class="lang-toggle" id="langToggle" aria-label="Changer de langue / Switch language">EN</button>
                 <div class="burger" id="burger" aria-label="Menu">
                     <span></span><span></span><span></span>
                 </div>
@@ -35,54 +49,65 @@
     </header>
 
     <section id="hero">
-        <div class="hero-bg-grid"></div>
         <div class="container hero-content">
-            <span class="hero-badge animate-fade-up">Disponible · NANCY, France</span>
-            <h1 class="animate-fade-up delay-1">Bonjour, je suis <br><span class="gradient-text">Luca Lassere</span>
-            </h1>
-            <p class="hero-sub animate-fade-up delay-2">Étudiant en informatique passionné par le développement
-                ,<br>la data science et la résolution de problèmes complexes.</p>
-            <div class="hero-actions animate-fade-up delay-3">
-                <a href="#projects" class="btn btn-primary">Voir mes projets</a>
-                <a href="cv.html" class="btn btn-outline">Mon CV</a>
+            <img class="hero-photo" src="images/luca.jpg" alt="Photo de Luca Lassere" width="200" height="230">
+            <p class="hero-prompt"><b>luca@portfolio</b>:~$ whoami</p>
+            <span class="hero-badge" data-en="Seeking a cybersecurity internship · April – July 2027">Recherche stage cybersécurité · avril – juillet 2027</span>
+            <h1><span id="nameText">Luca Lassere</span></h1>
+            <p class="hero-role"><span class="accent">&gt;</span> <span id="roleText">technicien cybersécurité</span><span class="cursor"></span></p>
+            <p class="hero-sub" data-en="2nd-year Bachelor student at Epitech Nancy, specialising in cybersecurity (systems and networks), with solid web development experience.">Étudiant en 2e année de Bachelor à Epitech Nancy, spécialisé en cybersécurité
+                (systèmes et réseaux), avec une solide expérience en développement web.</p>
+            <div class="hero-actions">
+                <a href="#projects" class="btn btn-primary" data-en="View my projects">Voir mes projets</a>
+                <a href="cv.html" class="btn btn-outline" data-en="View my CV">Voir mon CV</a>
+                <a href="cv/CV_Luca_Lassere_FR.pdf" data-href-en="cv/CV_Luca_Lassere_EN.pdf" class="btn btn-outline" download data-en="Download my CV">Télécharger mon CV</a>
             </div>
         </div>
-        <div class="scroll-indicator">
-            <div class="scroll-dot"></div>
+    </section>
+
+    <section id="stats" class="stats-section">
+        <div class="container stats-grid">
+            <div class="stat"><span class="stat-num"><span data-count="4">0</span></span><span class="stat-label" data-en="projects currently available">projets disponibles actuellement</span></div>
+            <div class="stat"><span class="stat-num"><span data-count="4">0</span><span data-en=" months"> mois</span></span><span class="stat-label" data-en="internship in Luxembourg">de stage au Luxembourg</span></div>
+            <div class="stat"><span class="stat-num" data-en="Apr. 2027">avr. 2027</span><span class="stat-label" data-en="available for an internship">disponible pour un stage</span></div>
         </div>
     </section>
 
     <section id="skills">
         <div class="container">
             <div class="section-header">
-                <span class="section-tag">Stack</span>
-                <h2>Mes Compétences</h2>
-                <p class="section-sub">Technologies et outils que j'utilise .</p>
+                <span class="section-tag">stack</span>
+                <h2 data-en="Skills">Compétences</h2>
+                <p class="section-sub" data-en="Technologies and tools I use.">Technologies et outils que j'utilise.</p>
             </div>
             <div class="skills-grid">
                 <div class="skill-card">
-                    <div class="skill-icon">🌐</div>
-                    <h3>Développement Web</h3>
-                    <p>HTML &amp; CSS — création d'interfaces modernes et responsives.</p>
+                    <h3 data-en="Cybersecurity">Cybersécurité</h3>
+                    <p data-en="Nmap (network scanning), Burp Suite &amp; OWASP Top 10 (web auditing), Wazuh (SIEM / XDR), Prometheus (monitoring).">Nmap (scan réseau), Burp Suite &amp; OWASP Top 10 (audit web), Wazuh (SIEM / XDR), Prometheus (supervision).</p>
                 </div>
                 <div class="skill-card">
-                    <div class="skill-icon">🐍</div>
-                    <h3>Programmation</h3>
-                    <p>Python — scripts, data science, automatisation et plus.</p>
+                    <h3 data-en="AI security">Sécurité de l'IA</h3>
+                    <p data-en="LLM security: prompt injection, prompt engineering.">Sécurité des LLM : prompt injection, prompt engineering.</p>
                 </div>
                 <div class="skill-card">
-                    <div class="skill-icon">🗄️</div>
-                    <h3>Bases de données</h3>
-                    <p>MySQL — conception de schémas et requêtes avancées.</p>
+                    <h3 data-en="Web development">Développement Web</h3>
+                    <p>HTML &amp; CSS, JavaScript, React.js, PHP, WordPress (Roots Sage, ACF), Node.js.</p>
                 </div>
                 <div class="skill-card">
-                    <div class="skill-icon">🛠️</div>
-                    <h3>Outils</h3>
-                    <p>VSCode, Linux, Git — environnement de travail optimisé.</p>
+                    <h3 data-en="Programming">Programmation</h3>
+                    <p data-en="Python — scripts, automation and more.">Python — scripts, automatisation et plus.</p>
+                </div>
+                <div class="skill-card">
+                    <h3 data-en="Databases">Bases de données</h3>
+                    <p data-en="SQL / MySQL — schema design and queries.">SQL / MySQL — conception de schémas et requêtes.</p>
+                </div>
+                <div class="skill-card">
+                    <h3 data-en="Tools">Outils</h3>
+                    <p data-en="Linux (administration, command line), Git &amp; GitHub, CI/CD with GitHub Actions, Figma, VS Code, Claude.">Linux (administration, ligne de commande), Git &amp; GitHub, CI/CD avec GitHub Actions, Figma, VS Code, Claude.</p>
                 </div>
             </div>
             <div class="center-action">
-                <a href="cv.html" class="btn btn-outline" target="_blank">Voir mon CV complet →</a>
+                <a href="cv.html" class="btn btn-outline" data-en="View my full CV →">Voir mon CV complet →</a>
             </div>
         </div>
     </section>
@@ -90,48 +115,104 @@
     <section id="projects">
         <div class="container">
             <div class="section-header">
-                <span class="section-tag">Work</span>
-                <h2>Mes Projets</h2>
-                <p class="section-sub">Quelques réalisations que j'ai développées !</p>
+                <span class="section-tag">work</span>
+                <h2 data-en="Projects">Projets</h2>
+                <p class="section-sub" data-en="School projects, internship and cybersecurity labs.">Projets d'école, stage et labs de cybersécurité.</p>
             </div>
             <div class="projects-grid">
 
                 <article class="project-card">
-
                     <div class="project-thumb">
+                        <img class="shot" src="images/codewash.png" alt="Aperçu du jeu Code Wash — Level Up RPG" loading="lazy">
                     </div>
                     <div class="project-body">
-                        <h3>Projet à venir</h3>
-                        <p>Restez à l'affût !</p>
+                        <span class="project-meta" data-en="Epitech project · team">Projet Epitech · équipe</span>
+                        <h3>Code Wash — Level Up RPG</h3>
+                        <p data-en="Takeover of an educational game that was “vibe-coded”, to make it maintainable: technical-debt audit and register, GitHub Actions CI, Vitest tests (0% → 25% coverage), code duplication cut from 6% to 1.5%, bug report with screenshot, FR/EN translation and handover documentation.">Reprise d'un jeu éducatif « vibe-codé » pour le rendre maintenable : audit et registre de dette technique, CI GitHub Actions, tests Vitest (0 % → 25 % de couverture), duplication de code de 6 % à 1,5 %, rapport de bug avec capture d'écran, traduction FR/EN et documentation de passation.</p>
+                        <ul class="project-facts">
+                            <li data-en="My contributions: GitHub Actions CI, coverage thresholds, bug report, ADRs and handover documentation">Mes contributions : CI GitHub Actions, seuils de couverture, rapport de bug, ADR et documentation de passation</li>
+                            <li data-en="Work tracked through pull requests and Conventional Commits, with cross-review">Un suivi par pull requests et Conventional Commits, avec relecture croisée</li>
+                        </ul>
                         <div class="project-tags">
-                            <span class="tag">Python</span>
-                            <span class="tag">Web</span>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="project-card">
-                    
-                    <div class="project-thumb">
-                    </div>
-                    <div class="project-body">
-                        <h3>Projet à venir</h3>
-                        <p>Un projet data science ou machine learning sera présenté ici très prochainement.</p>
-                        <div class="project-tags">
-                            <span class="tag">Data</span>
-                            <span class="tag">ML</span>
+                            <span class="tag">React</span>
+                            <span class="tag">Electron</span>
+                            <span class="tag">Vitest</span>
+                            <span class="tag">GitHub Actions</span>
                         </div>
                     </div>
                 </article>
 
                 <article class="project-card">
                     <div class="project-thumb">
+                        <div class="logos">
+                            <img src="https://cdn.simpleicons.org/wordpress/e6edf3" alt="WordPress" loading="lazy">
+                            <img src="https://cdn.simpleicons.org/php/e6edf3" alt="PHP" loading="lazy">
+                            <img src="https://cdn.simpleicons.org/react/e6edf3" alt="React" loading="lazy">
+                        </div>
                     </div>
                     <div class="project-body">
-                        <h3>Projet à venir</h3>
-                        <p>Restez à l'affût !</p>
+                        <span class="project-meta" data-en="Internship · summer 2026 · 4 months">Stage · été 2026 · 4 mois</span>
+                        <h3 data-en="WordPress application redesign">Refonte d'une application WordPress</h3>
+                        <p data-en="University of Luxembourg (Low Code unit): redesign of an internal application used by the University and its institutes. Gathering user requirements, modernising the interface and usability, code restructured for easier maintenance.">Université du Luxembourg (section Low Code) : refonte d'une application interne utilisée par l'Université et ses instituts. Recueil des besoins, modernisation de l'interface et de l'ergonomie, code restructuré pour une maintenance plus simple.</p>
                         <div class="project-tags">
-                            <span class="tag">MySQL</span>
+                            <span class="tag">PHP</span>
+                            <span class="tag">Roots Sage</span>
+                            <span class="tag">ACF</span>
+                            <span class="tag">React</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-thumb">
+                        <div class="logos">
+                            <img src="https://cdn.simpleicons.org/grafana/e6edf3" alt="Grafana" loading="lazy">
+                            <img src="https://cdn.simpleicons.org/prometheus/e6edf3" alt="Prometheus" loading="lazy">
+                            <img src="https://cdn.simpleicons.org/docker/e6edf3" alt="Docker" loading="lazy">
+                            <img src="https://cdn.simpleicons.org/nginx/e6edf3" alt="nginx" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="project-body">
+                        <span class="project-meta" data-en="Epitech project · team of 3">Projet Epitech · équipe de 3</span>
+                        <h3 data-en="SentinelX — Observability &amp; detection">SentinelX — Observabilité &amp; détection</h3>
+                        <p data-en="Monitoring of the SupportDesk web application. My part: observability — JSON logs (one event per request, passwords masked), /metrics endpoint, nginx reverse proxy, Prometheus and a Grafana dashboard (traffic, response time, 5xx, 404), all running on Docker. The logs feed Wazuh (SIEM) to detect attacks.">Surveillance de l'application web SupportDesk. Ma partie : l'observabilité — logs JSON (un événement par requête, mots de passe masqués), endpoint /metrics, reverse proxy nginx, Prometheus et dashboard Grafana (trafic, temps de réponse, 5xx, 404), le tout sous Docker. Les logs alimentent Wazuh (SIEM) pour détecter les attaques.</p>
+                        <ul class="project-facts">
+                            <li data-en="Prometheus scrapes /metrics every 15 s; Grafana and its data source are provisioned automatically">Prometheus collecte /metrics toutes les 15 s ; Grafana et sa source de données se configurent automatiquement</li>
+                            <li data-en="Log format shared by the whole team (technical contract), with passwords masked in the logs">Format de logs partagé par toute l’équipe (contrat technique) et mots de passe masqués dans les logs</li>
+                            <li data-en="Runbook for handling Wazuh alerts and a rule qualification report">Runbook de traitement des alertes Wazuh et rapport de qualification des règles</li>
+                        </ul>
+                        <div class="project-tags">
+                            <span class="tag">Docker</span>
+                            <span class="tag">Prometheus</span>
+                            <span class="tag">Grafana</span>
+                            <span class="tag">Wazuh</span>
+                            <span class="tag">Node.js</span>
+                            <span class="tag">nginx</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-thumb">
+                        <div class="logos">
+                            <img src="https://cdn.simpleicons.org/kalilinux/e6edf3" alt="Kali Linux" loading="lazy">
+                            <img src="https://cdn.simpleicons.org/linux/e6edf3" alt="Linux" loading="lazy">
+                            <img src="https://cdn.simpleicons.org/gnubash/e6edf3" alt="Bash" loading="lazy">
+                            <img src="https://cdn.simpleicons.org/wireshark/e6edf3" alt="Wireshark" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="project-body">
+                        <span class="project-meta" data-en="Epitech labs · 11 write-ups">Labs Epitech · 11 write-ups</span>
+                        <h3>Exegol — Labs &amp; CTF</h3>
+                        <p data-en="Pentest challenges on virtual machines: command injection and RCE, anonymous FTP, web fuzzing, .git repository leaks, credential reuse, SUID and misconfigured sudo (GTFOBins) up to root privilege escalation. A detailed write-up for each machine.">Challenges de pentest sur machines virtuelles : injection de commandes et RCE, FTP anonyme, fuzzing web, fuite de dépôt .git, réutilisation d'identifiants, SUID et sudo mal configuré (GTFOBins) jusqu'à l'élévation de privilèges root. Un write-up détaillé pour chaque machine.</p>
+                        <ul class="project-facts">
+                            <li data-en="3 categories: cracking, fuzzing and injection">3 catégories : cracking, fuzzing et injection</li>
+                            <li data-en="Several machines compromised up to the root account, with method and commands documented">Plusieurs machines compromises jusqu’au compte root, avec méthode et commandes documentées</li>
+                        </ul>
+                        <div class="project-tags">
+                            <span class="tag">Nmap</span>
+                            <span class="tag">ffuf / gobuster</span>
+                            <span class="tag">Pentest</span>
                             <span class="tag">Linux</span>
                         </div>
                     </div>
@@ -139,7 +220,89 @@
 
             </div>
             <div class="center-action">
-                <a href="https://github.com/lucalass" target="_blank" class="btnn btn-outline"> GitHub →</a>
+                <a href="https://github.com/lucalass" target="_blank" rel="noopener noreferrer" class="btn btn-outline">GitHub →</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="parcours">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag" data-en="background">parcours</span>
+                <h2 data-en="Education &amp; Experience">Formation &amp; Expériences</h2>
+                <p class="section-sub" data-en="Internship wanted: April to end of July 2027 (4 months) — Luxembourg first, then Thionville and Metz.">Stage recherché : avril à fin juillet 2027 (4 mois) — Luxembourg en priorité, puis Thionville et Metz.</p>
+            </div>
+
+            <div class="timeline-wrap">
+                <div class="timeline-col">
+                    <h3 class="tl-title" data-en="Education">Formation</h3>
+                    <ol class="timeline">
+                        <li class="tl-item">
+                            <span class="tl-date">2025 – 2028</span>
+                            <h4>Bachelor Epitech Nancy</h4>
+                            <p class="tl-place" data-en="Epitech Nancy · 2nd year">Epitech Nancy · 2e année</p>
+                            <ul>
+                                <li data-en="Cybersecurity specialisation (systems and networks) since September 2026">Spécialisation Cybersécurité (systèmes et réseaux) depuis septembre 2026</li>
+                                <li data-en="1st year completed (2025-2026)">1re année validée (2025-2026)</li>
+                                <li data-en="Labs and CTFs: web auditing, network scanning, detection">Labs et CTF : audit web, scan réseau, détection</li>
+                                <li data-en="Targeted RNCP 37873 certification: Application Designer &amp; Developer (level 6)">Titre RNCP 37873 visé : Concepteur développeur d’applications (niveau 6)</li>
+                            </ul>
+                        </li>
+                        <li class="tl-item">
+                            <span class="tl-date" data-en="June 2025">Juin 2025</span>
+                            <h4 data-en="French general Baccalauréat">Baccalauréat général</h4>
+                            <p class="tl-place">Lycée Saint-Exupéry, Fameck</p>
+                        </li>
+                        <li class="tl-item">
+                            <span class="tl-date" data-en="June 2022">Juin 2022</span>
+                            <h4 data-en="Diplôme national du brevet (middle-school certificate)">Diplôme national du brevet</h4>
+                            <p class="tl-place">Collège Charles de Gaulle, Fameck</p>
+                        </li>
+                    </ol>
+                </div>
+
+                <div class="timeline-col">
+                    <h3 class="tl-title" data-en="Experience">Expériences</h3>
+                    <ol class="timeline">
+                        <li class="tl-item">
+                            <span class="tl-date" data-en="Summer 2026 · 4 months">Été 2026 · 4 mois</span>
+                            <h4 data-en="WordPress / Low Code web developer">Développeur web WordPress / Low Code</h4>
+                            <p class="tl-place" data-en="University of Luxembourg — Low Code unit">Université du Luxembourg — section Low Code</p>
+                            <ul>
+                                <li data-en="Rebuilt an internal application (PHP, Roots Sage, ACF, React)">Refonte d’une application interne (PHP, Roots Sage, ACF, React)</li>
+                                <li data-en="Gathered requirements, modernised the interface and usability">Recueil des besoins, modernisation de l’interface et de l’ergonomie</li>
+                                <li data-en="International, multilingual team">Équipe internationale et multilingue</li>
+                            </ul>
+                        </li>
+                        <li class="tl-item">
+                            <span class="tl-date" data-en="Summer 2025">Été 2025</span>
+                            <h4 data-en="Waiter">Serveur polyvalent</h4>
+                            <p class="tl-place">QosQo, Luxembourg</p>
+                        </li>
+                        <li class="tl-item">
+                            <span class="tl-date" data-en="Summer 2023">Été 2023</span>
+                            <h4 data-en="IT department">Service informatique</h4>
+                            <p class="tl-place">Provençale Sàrl, Leudelange</p>
+                        </li>
+                        <li class="tl-item">
+                            <span class="tl-date">Nov. 2021</span>
+                            <h4 data-en="Observation internship">Stage d’observation</h4>
+                            <p class="tl-place" data-en="IT unit, University of Luxembourg">Cellule informatique, Université du Luxembourg</p>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="lang-block">
+                <h3 class="tl-title" data-en="Languages">Langues</h3>
+                <div class="lang-row">
+                    <div class="lang-head"><span data-en="French">Français</span><span data-en="Native">Langue maternelle</span></div>
+                    <div class="bar"><span class="bar-fill" style="--w:100%"></span></div>
+                </div>
+                <div class="lang-row">
+                    <div class="lang-head"><span data-en="English">Anglais</span><span>B1 · TEPitech 675 / 990</span></div>
+                    <div class="bar"><span class="bar-fill" style="--w:68%"></span></div>
+                </div>
             </div>
         </div>
     </section>
@@ -147,24 +310,21 @@
     <section id="hobbies">
         <div class="container">
             <div class="section-header">
-                <span class="section-tag">Life</span>
-                <h2>Mes Hobbies</h2></div>
+                <span class="section-tag">life</span>
+                <h2>Hobbies</h2>
             </div>
             <div class="hobbies-grid">
                 <div class="hobby-card">
-                    <div class="hobby-icon">🤾</div>
                     <h3>Sport</h3>
-                    <p>Handball &amp; salle de sport — l'effort quotidien.</p>
+                    <p data-en="Handball, rugby, football &amp; gym — daily effort.">Handball, rugby, football &amp; salle de sport — l'effort quotidien.</p>
                 </div>
                 <div class="hobby-card">
-                    <div class="hobby-icon">🎮</div>
-                    <h3><a href="https://www.youtube.com/@syfer8949" target="_blank" class="btn btn-outline">Jeux vidéo</a></h3>
-                    <p>Valorant, LOL et bien d'autres univers compétitifs.</p>
+                    <h3><a href="https://www.youtube.com/@syfer8949" target="_blank" rel="noopener noreferrer" data-en="Video games ↗">Jeux vidéo ↗</a></h3>
+                    <p data-en="Valorant, LoL and many other competitive worlds.">Valorant, LOL et bien d'autres univers compétitifs.</p>
                 </div>
                 <div class="hobby-card">
-                    <div class="hobby-icon">🌙</div>
-                    <h3>Sorties</h3>
-                    <p>Le monde de la nuit — rencontres et bonne humeur.</p>
+                    <h3 data-en="Cybersecurity &amp; AI">Cybersécurité &amp; IA</h3>
+                    <p data-en="Tech watch, labs and CTFs — the security of systems and AI is my passion.">Veille, labs et CTF — la sécurité des systèmes et de l'IA me passionne.</p>
                 </div>
             </div>
         </div>
@@ -173,19 +333,19 @@
     <section id="contact">
         <div class="container">
             <div class="section-header">
-                <span class="section-tag">Contact</span>
-                <h2>Me Contacter</h2>
-                <p class="section-sub">Un projet, une question ? Écrivez-moi, je réponds rapidement.</p>
+                <span class="section-tag">contact</span>
+                <h2 data-en="Contact me">Me contacter</h2>
+                <p class="section-sub" data-en="An internship, a project, a question? Write to me, I reply quickly.">Un stage, un projet, une question ? Écrivez-moi, je réponds rapidement.</p>
             </div>
             <div class="contact-wrapper">
                 <form class="contact-form" id="contactForm" novalidate>
                     <div class="form-row">
                         <div class="form-group">
-                            <label for="fname">Prénom</label>
+                            <label for="fname" data-en="First name">Prénom</label>
                             <input type="text" id="fname" name="fname" placeholder="Jean" required>
                         </div>
                         <div class="form-group">
-                            <label for="lname">Nom</label>
+                            <label for="lname" data-en="Last name">Nom</label>
                             <input type="text" id="lname" name="lname" placeholder="Dupont" required>
                         </div>
                     </div>
@@ -194,43 +354,151 @@
                         <input type="email" id="email" name="email" placeholder="jean.dupont@email.com" required>
                     </div>
                     <div class="form-group">
-                        <label for="subject">Sujet</label>
-                        <input type="text" id="subject" name="subject" placeholder="Votre sujet..." required>
+                        <label for="subject" data-en="Subject">Sujet</label>
+                        <input type="text" id="subject" name="subject" placeholder="Votre sujet..." data-ph-en="Your subject..." required>
                     </div>
                     <div class="form-group">
                         <label for="message">Message</label>
-                        <textarea id="message" name="message" rows="5" placeholder="Votre message..."
-                            required></textarea>
+                        <textarea id="message" name="message" rows="5" placeholder="Votre message..." data-ph-en="Your message..." required></textarea>
                     </div>
-                    <button type="submit" class="btn btn-primary btn-block">Envoyer le message ✉️</button>
+                    <button type="submit" class="btn btn-primary btn-block" data-en="Send message">Envoyer le message</button>
+                    <div class="form-status" id="formStatus" role="status" hidden></div>
                 </form>
 
                 <div class="contact-info">
                     <div class="contact-item">
-                        <span class="contact-icon">📍</span>
-                        <div>
-                            <strong>Localisation</strong>
-                            <p>NANCY, France</p>
-                        </div>
+                        <strong data-en="Location">Localisation</strong>
+                        <p data-en="Fameck (57), France — cross-border, close to Luxembourg">Fameck (57), France — frontalier, proche du Luxembourg</p>
                     </div>
                     <div class="contact-item">
-                        <span class="contact-icon">📧</span>
-                        <div>
-                            <strong>Email</strong>
-                            <p>luca.lassere@epitech.com</p>
-                        </div>
+                        <strong>Email</strong>
+                        <p>luca.lassere@epitech.eu</p>
                     </div>
+                    <a class="contact-item contact-link" href="https://github.com/lucalass" target="_blank" rel="noopener noreferrer">
+                        <strong>GitHub</strong>
+                        <p>github.com/lucalass</p>
+                    </a>
                     <a class="contact-item contact-link" href="https://www.linkedin.com/in/luca-lassere-86b9313a3/" target="_blank" rel="noopener noreferrer">
-                        <span class="contact-icon">💼</span>
-                        <div>
-                            <strong>LinkedIn</strong>
-                            <p>Luca LASSERE</p>
-                        </div>
+                        <strong>LinkedIn</strong>
+                        <p>Luca LASSERE</p>
                     </a>
                 </div>
             </div>
         </div>
     </section>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 Luca Lassere</p>
+        </div>
+    </footer>
+
+    <script src="i18n.js"></script>
+    <script src="bg.js"></script>
+    <script src="fx.js"></script>
+    <script>
+        const burger = document.getElementById('burger');
+        const nav = document.querySelector('.nav-links');
+        if (burger && nav) {
+            burger.addEventListener('click', () => {
+                nav.classList.toggle('open');
+                burger.classList.toggle('open');
+            });
+            nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+                nav.classList.remove('open');
+                burger.classList.remove('open');
+            }));
+        }
+
+        // Fondu progressif à l'apparition de chaque section.
+        const targets = document.querySelectorAll(
+            '.hero-content > *, .section-header, .skill-card, .project-card, .hobby-card, .contact-form, .contact-item, .center-action, .tl-item, .tl-title, .lang-row');
+        targets.forEach(el => {
+            el.classList.add('reveal');
+            const siblings = [...el.parentElement.children].filter(c => c.classList.contains('reveal'));
+            el.style.setProperty('--d', Math.min(siblings.indexOf(el), 5) * 0.08 + 's');
+        });
+        if ('IntersectionObserver' in window) {
+            const io = new IntersectionObserver(entries => {
+                entries.forEach(en => {
+                    if (en.isIntersecting) {
+                        en.target.classList.add('visible');
+                        io.unobserve(en.target);
+                    }
+                });
+            }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+            targets.forEach(el => io.observe(el));
+        } else {
+            targets.forEach(el => el.classList.add('visible'));
+        }
+
+        // Formulaire : prépare l’email, l’ouvre dans l’application mail
+        // et propose Outlook web / Gmail si aucune application n’est configurée.
+        const TO = "luca.lassere@epitech.eu";
+        const EN = () => document.documentElement.lang === "en";
+        // Colle ici l’adresse de ton formulaire Formspree, ex. "https://formspree.io/f/xxxxxxxx".
+        const FORMSPREE_URL = "https://formspree.io/f/xqpbeajr";
+        const form = document.getElementById("contactForm");
+        const status = document.getElementById("formStatus");
+        if (form) {
+            form.addEventListener("submit", e => {
+                e.preventDefault();
+                const v = id => form.elements[id].value.trim();
+                if (!v("fname") || !v("email") || !v("subject") || !v("message")) {
+                    status.hidden = false;
+                    status.textContent = EN() ? "Please fill in all the fields." : "Merci de remplir tous les champs.";
+                    return;
+                }
+                const subject = encodeURIComponent(v("subject"));
+                const body = encodeURIComponent(v("message") + "\n\n— " + v("fname") + " " + v("lname") + " (" + v("email") + ")");
+                const outlook = "https://outlook.office.com/mail/deeplink/compose?to=" + TO + "&subject=" + subject + "&body=" + body;
+                const gmail = "https://mail.google.com/mail/?view=cm&to=" + TO + "&su=" + subject + "&body=" + body;
+
+                // Solution de secours : application mail, Outlook web ou Gmail.
+                const fallback = intro => {
+                    status.hidden = false;
+                    status.innerHTML = intro + (EN() ? " You can also send it via " : " Vous pouvez aussi l’envoyer via ") +
+                        "<a href=\"" + outlook + "\" target=\"_blank\" rel=\"noopener noreferrer\">Outlook web</a> · " +
+                        "<a href=\"" + gmail + "\" target=\"_blank\" rel=\"noopener noreferrer\">Gmail</a> · " +
+                        (EN() ? "or write to <strong>" : "ou écrire à <strong>") + TO + "</strong>.";
+                };
+
+                // Sans adresse Formspree configurée : ouverture de l’application mail.
+                if (!FORMSPREE_URL) {
+                    fallback(EN() ? "Message ready." : "Message prêt.");
+                    window.location.href = "mailto:" + TO + "?subject=" + subject + "&body=" + body;
+                    return;
+                }
+
+                // Envoi direct via Formspree (aucune application mail nécessaire).
+                const btn = form.querySelector("button[type=submit]");
+                const label = btn.textContent;
+                btn.disabled = true;
+                btn.textContent = EN() ? "Sending…" : "Envoi en cours…";
+                fetch(FORMSPREE_URL, {
+                    method: "POST",
+                    headers: { "Accept": "application/json", "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        name: v("fname") + " " + v("lname"),
+                        email: v("email"),
+                        _replyto: v("email"),
+                        _subject: v("subject"),
+                        message: v("message")
+                    })
+                }).then(r => {
+                    if (!r.ok) throw new Error("HTTP " + r.status);
+                    status.hidden = false;
+                    status.textContent = EN() ? "Thank you! Your message has been sent, I will reply quickly." : "Merci ! Votre message a bien été envoyé, je vous réponds rapidement.";
+                    form.reset();
+                }).catch(() => {
+                    fallback(EN() ? "Automatic sending failed." : "L’envoi automatique a échoué.");
+                }).finally(() => {
+                    btn.disabled = false;
+                    btn.textContent = btn.dataset.label || label;
+                });
+            });
+        }
+    </script>
 
 </body>
 
