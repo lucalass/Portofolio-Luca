@@ -1231,3 +1231,23 @@ header.scrolled {
     border-color: var(--primary);
     background: var(--glow);
 }
+
+/* Accueil : texte à gauche, photo à droite, sans chevauchement (FR comme EN) */
+#hero .hero-content {
+    max-width: var(--max-w);
+    width: 100%;
+}
+
+#hero .hero-content > :not(.hero-photo) {
+    max-width: 620px;
+}
+
+#hero .hero-photo {
+    right: 24px;
+}
+
+@media (max-width: 1180px) {
+    #hero .hero-photo {
+        right: auto;
+    }
+}
