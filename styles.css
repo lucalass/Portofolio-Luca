@@ -1302,3 +1302,87 @@ footer p a:hover {
     color: var(--primary);
     text-decoration-color: var(--primary);
 }
+
+/* ---------- Scan de visiteur (humour, RGPD-friendly) ---------- */
+.ip-scan {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 900;
+    width: min(360px, calc(100vw - 32px));
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, .5), 0 0 0 1px var(--glow);
+    font-family: var(--mono);
+    font-size: .8rem;
+    line-height: 1.5;
+    animation: ipIn .4s ease both;
+}
+
+.ip-scan[hidden] { display: none; }
+
+@keyframes ipIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: none; }
+}
+
+.ip-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 10px;
+    background: var(--bg3);
+    border-bottom: 1px solid var(--border);
+    border-radius: var(--radius) var(--radius) 0 0;
+    color: var(--primary);
+}
+
+.ip-x {
+    background: none;
+    border: 0;
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.ip-x:hover { color: var(--text); }
+
+.ip-body { padding: 12px; display: grid; gap: 8px; }
+.ip-body p { margin: 0; color: var(--text); }
+.ip-k { color: var(--text-muted); }
+.ip-k::after { content: ' :'; }
+.ip-v { color: var(--primary); font-weight: 700; word-break: break-all; }
+.ip-info { list-style: none; margin: 0; padding: 0; color: var(--text); }
+.ip-small { font-size: .68rem; color: var(--text-muted) !important; }
+.ip-actions { display: flex; gap: 8px; }
+
+.ip-actions button {
+    font: inherit;
+    padding: 6px 12px;
+    border-radius: var(--radius);
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-muted);
+}
+
+.ip-actions .ip-go {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.ip-actions .ip-go:hover { background: var(--glow); }
+
+.ip-cursor::after {
+    content: '▋';
+    margin-left: 4px;
+    animation: ipBlink 1s steps(1) infinite;
+}
+
+@keyframes ipBlink { 50% { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+    .ip-scan, .ip-cursor::after { animation: none; }
+}
