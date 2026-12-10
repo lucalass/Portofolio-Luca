@@ -178,7 +178,20 @@
             .then(function () { clearTimeout(timer); });
     }
 
+    /* Discret au scroll : dès qu'on quitte le haut de page, le panneau
+       descend et ne laisse dépasser que sa barre (clic sur la barre = ouvrir). */
+    var opened = false;
+    function onScroll() {
+        var low = window.scrollY > 120 && !opened;
+        box.classList.toggle('ip-low', low);
+        if (window.scrollY <= 120) opened = false;
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+
     box.addEventListener('click', function (e) {
+        if (box.classList.contains('ip-low') && e.target.closest('.ip-bar') && !e.target.closest('.ip-x')) {
+            opened = true; box.classList.remove('ip-low'); return;
+        }
         var c = e.target.closest('button');
         if (!c) return;
         if (c.classList.contains('ip-go')) run();
@@ -188,5 +201,5 @@
     window.addEventListener('langchange', function () { if (!box.hidden) render(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !box.hidden) close(); });
 
-    setTimeout(function () { render(); box.hidden = false; }, 3000);
+    setTimeout(function () { render(); box.hidden = false; onScroll(); }, 3000);
 })();
