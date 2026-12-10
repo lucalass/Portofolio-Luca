@@ -1317,7 +1317,7 @@ footer p a:hover {
     font-family: var(--mono);
     font-size: .8rem;
     line-height: 1.5;
-    animation: ipIn .4s ease both;
+    animation: ipIn .4s ease backwards;
 }
 
 .ip-scan[hidden] { display: none; }
@@ -1385,4 +1385,21 @@ footer p a:hover {
 
 @media (prefers-reduced-motion: reduce) {
     .ip-scan, .ip-cursor::after { animation: none; }
+}
+
+/* Panneau discret : descendu au scroll, compact sur téléphone */
+.ip-scan { transition: transform .3s ease; }
+.ip-scan.ip-low { transform: translateY(calc(100% - 32px)); }
+.ip-scan.ip-low .ip-bar { cursor: pointer; }
+
+@media (max-width: 640px) {
+    .ip-scan {
+        right: 8px;
+        bottom: 8px;
+        width: calc(100vw - 16px);
+        font-size: .72rem;
+    }
+    .ip-body { padding: 8px 10px; gap: 6px; }
+    .ip-small { display: none; }
+    .ip-scan.ip-low { transform: translateY(calc(100% - 30px)); }
 }
