@@ -7,7 +7,7 @@
 (function () {
     'use strict';
 
-    var GC_CODE = '';   // ← ton identifiant GoatCounter (https://TON-CODE.goatcounter.com)
+    var GC_CODE = 'lucalass';   // ← ton identifiant GoatCounter (https://TON-CODE.goatcounter.com)
 
     if (!GC_CODE) return;
     if (navigator.doNotTrack === '1' || window.doNotTrack === '1') return;
