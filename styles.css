@@ -1403,11 +1403,3 @@ footer p a:hover {
     .ip-small { display: none; }
     .ip-scan.ip-low { transform: translateY(calc(100% - 30px)); }
 }
-
-/* ---------- Statistiques de vues ---------- */
-.view-stats { margin-top: 10px; }
-.view-stats[hidden] { display: none; }
-.view-stats .vs-n { color: var(--primary); font-weight: 700; }
-.view-stats small { display: block; margin-top: 2px; font-size: .66rem; opacity: .7; }
-.view-stats a { color: var(--text-muted); text-decoration: underline; }
-.view-stats a:hover { color: var(--primary); }
